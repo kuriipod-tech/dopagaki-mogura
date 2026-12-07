@@ -244,11 +244,12 @@ function loop(t){if(!st.run)return;const dt=Math.min(.05,(t-last)/1000);last=t;s
 function start(){st={run:true,score:0,combo:0,max:0,gauge:0,fever:0,w:{},tames:0,wkill:0,left:45,elapsed:0};spawnAcc=0;
  holes.forEach(down);renderSubs();$('start').classList.add('hide');$('end').classList.add('hide');app.classList.remove('fever');
  banner('START!');snd(440,.1);last=now();requestAnimationFrame(loop)}
+function notifyPortalFinished(){if(window.__portalNotified)return;window.__portalNotified=true;try{if(window.parent&&window.parent!==window)window.parent.postMessage("game-finished","*");}catch(e){}}
 function end(){st.run=false;st.left=0;ui();holes.forEach(down);app.classList.remove('fever');bolt.innerHTML='';
  banner('TIME UP!');vib(80);const E=$('end');E.classList.add('lock');setTimeout(()=>E.classList.remove('lock'),1800);
  $('rs').textContent=st.score.toLocaleString();$('rc').textContent=st.max;$('rt').textContent=st.tames;
  $('rw').textContent=ORDER.filter(k=>st.w[k]).map(k=>EL[k].ico+'Lv'+st.w[k].lv).join(' ')+(st.wkill?'  砲台撃破 '+st.wkill:'');
- setTimeout(()=>{if(!st.run)E.classList.remove('hide')},700);[784,659,523,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18),i*140))}
+ notifyPortalFinished();setTimeout(()=>{if(!st.run)E.classList.remove('hide')},700);[784,659,523,1047].forEach((f,i)=>setTimeout(()=>snd(f,.18),i*140))}
 $('go1').addEventListener('click',start);$('go2').addEventListener('click',start);
 st={w:{}};renderSubs();
 }
